@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Women's health research funding gap · Team C8</title>
+<style>
+:root{--below:#E8590C;--below2:#E8590C;--above:#AEBBD0;--above2:#AEBBD0;--navy:#1F2A44;--ink:#1B1D24;--mut:#5f6470;--line:#e8e3dc;--bg:#FBF9F6;--card:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background-color:var(--bg)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--below);z-index:60}
+header.top{position:fixed;top:4px;left:0;right:0;height:48px;display:flex;align-items:center;gap:10px;padding:0 max(12px,3vw);background:var(--bg);border-bottom:1px solid var(--line);z-index:50}
+header.top .brand{font-weight:600;font-size:14px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header.top .pos{font-size:14px;color:var(--mut);min-width:44px;text-align:center}
+.btn{border:1px solid #cfc8bd;background:#fff;color:var(--navy);border-radius:999px;padding:5px 14px;min-height:34px}
+.btn:hover{background:#f3efe9}
+.btn[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav.dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:40}
+nav.dots button{width:14px;height:14px;border-radius:50%;border:2px solid var(--navy);background:#fff;padding:0}
+nav.dots button[aria-current="true"]{background:var(--navy)}
+.slide{min-height:100vh;scroll-snap-align:start;padding:72px 56px 80px;max-width:1280px;margin:0 auto;position:relative}
+body.notes-on .slide{padding-bottom:230px}
+.eyebrow{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);font-weight:600;margin:0 0 6px}
+h1{font-size:clamp(26px,3.2vw,40px);line-height:1.15;margin:4px 0 14px;max-width:26ch}
+h2{font-size:clamp(22px,2.6vw,32px);line-height:1.2;margin:0 0 10px;max-width:34ch}
+h3{margin:0 0 6px;font-size:17px}
+.answer{font-size:clamp(18px,2vw,24px);max-width:48ch;margin:0 0 22px;font-weight:500}
+.answer b{color:var(--below)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 18px}
+.stat,.card{background:#fff;border:1px solid var(--line);border-radius:14px}
+.stat{padding:14px 16px}
+.stat .n{font-size:clamp(22px,2.4vw,32px);font-weight:700;color:var(--navy);line-height:1.1}
+.stat .l{font-size:14px;color:var(--mut);margin-top:6px}
+.defs{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 24px;font-size:14px;color:#2b323a;margin:0 0 12px}
+.defs p{margin:0}
+.def{font-size:14px;color:#2b323a;margin:0 0 10px;max-width:90ch}
+.def b{color:var(--navy)}
+.src{font-size:12.5px;color:var(--mut);margin:6px 0 0}
+.limit{font-size:13.5px;color:#2b323a;border-left:3px solid var(--mut);padding:2px 0 2px 10px;margin:10px 0 0;max-width:95ch}
+.hyp{display:inline-block;background:var(--navy);color:#fff;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;margin-right:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.chip{border:1px solid #cfc8bd;background:#fff;border-radius:999px;padding:3px 11px;font-size:13px;min-height:30px}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.chip.act{border-color:var(--navy);color:var(--navy);font-weight:600}
+.legend{display:flex;gap:18px;font-size:13.5px;margin:2px 0 4px;flex-wrap:wrap}
+.legend i.b{background:#E8590C}.legend i.a{background:#AEBBD0}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:4px}
+figure{margin:0}
+.chart{width:100%}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.mark{cursor:pointer}
+.mark:hover .hl,.mark:focus .hl{stroke:var(--ink);stroke-width:2}
+.mark:focus{outline:none}
+.mark:focus-visible .hl{stroke:var(--navy);stroke-width:3}
+#tip{position:fixed;z-index:80;background:#1b1f24;color:#fff;font-size:13px;line-height:1.4;padding:8px 10px;border-radius:6px;pointer-events:none;max-width:290px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#tip small{color:#c9d0d8;display:block;margin-top:4px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:12px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.card.first{border:2px solid var(--below)}
+.card .big{font-size:26px;font-weight:700;color:var(--navy)}
+.opts{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.opts th,.opts td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.opts th{font-size:13px;color:var(--mut);font-weight:600}
+.opts td.r,.opts th.r{text-align:right;font-variant-numeric:tabular-nums}
+.weigh{background:#FFF1E6;border-left:4px solid var(--below);border-radius:8px;padding:10px 14px;font-weight:600;color:var(--navy);margin:12px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+ul.tight{margin:4px 0;padding-left:20px}
+ul.tight li{margin:3px 0}
+table.src-t{width:100%;border-collapse:collapse;font-size:14px}
+table.src-t th,table.src-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+details{margin:6px 0;border-bottom:1px solid var(--line);padding-bottom:6px}
+summary{cursor:pointer;font-weight:600;color:var(--navy);padding:4px 0}
+details.filt{border:0;margin:4px 0}
+footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mut)}
+#panel{position:fixed;top:56px;right:0;bottom:0;width:min(400px,100vw);background:#fff;border-left:1px solid var(--line);box-shadow:-4px 0 16px rgba(0,0,0,.12);z-index:70;padding:18px 20px;overflow:auto;transform:translateX(105%);transition:transform .2s;visibility:hidden}
+#panel.open{transform:none;visibility:visible}
+#panel h3{font-size:20px;margin-right:34px}
+#panel dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0}
+#panel dt{color:var(--mut);font-size:14px}
+#panel dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+#panel .tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600}
+.tag.b{background:var(--below);color:#fff}.tag.a{background:var(--above);color:var(--ink)}
+#panel .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:26px;line-height:1;color:var(--mut);min-width:34px;min-height:34px}
+#panel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:#1B1D24;color:#f2f4f7;padding:12px max(16px,4vw) 14px;z-index:55;border-top:3px solid var(--below)}
+#notes[hidden]{display:none}
+#notes h4{margin:0 0 4px;font-size:14px;color:#ffd9bd}
+#notes ul{margin:0;padding-left:20px;font-size:15px}
+#notes li{margin:3px 0}
+@media (max-width:900px){
+  nav.dots{display:none}
+  .slide{padding:68px 16px 70px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .defs,.cards,.two{grid-template-columns:1fr}
+  header.top .brand{display:none}
+  header.top{justify-content:flex-end}
+  #notes{max-height:45vh}
+}
+@media (max-width:420px){.stats{grid-template-columns:1fr}}
+@supports selector(::first-letter){.answer b:first-of-type{display:inline-block}.answer b:first-of-type::first-letter,.stat .n::first-letter{text-transform:uppercase}}
+
+.slide{display:flex;flex-direction:column;justify-content:center;padding:68px 56px 40px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:center;margin:6px 0 22px}
+.hero h1{font-size:clamp(26px,3vw,38px);max-width:22ch;margin:0 0 14px}
+.hero .answer{margin:0}
+.hero .stats{grid-template-columns:1fr;gap:10px;margin:0}
+.hero .stat{padding:10px 16px}
+.hero .stat .n{font-size:clamp(20px,2vw,27px)}
+.defs{grid-template-columns:repeat(2,1fr);gap:14px 36px;margin:0 0 12px}
+.defs p{font-size:16.5px;color:#3b404c;line-height:1.45}
+.defs b{display:block;color:var(--navy);font-size:18px;margin-bottom:2px}
+.dots8{display:flex;gap:6px;margin-top:8px}
+.dots8 i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.dots8 i.b{background:#E8590C}.dots8 i.a{background:#AEBBD0}
+.split{display:grid;grid-template-columns:minmax(250px,32%) 1fr;gap:44px;align-items:center}
+.msg h2{font-size:clamp(24px,2.3vw,31px);max-width:none;margin-bottom:12px}
+.msg .def{margin:0 0 12px}
+.msg .limit{margin-top:12px;font-size:13px}
+.ev{min-width:0}
+.ev .legend{margin:0 0 4px}
+.hintx{margin-left:auto;color:var(--mut)}
+.opts3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.opts3 .card{padding:18px}
+.opts3 .big{font-size:34px;margin:4px 0 6px}
+.opts3 p{margin:0;color:var(--mut);font-size:14.5px}
+.opts3 .eyebrow{margin:0 0 4px}
+.src{font-size:12px}
+@media (max-width:900px){
+  .hero,.split,.opts3{grid-template-columns:1fr;gap:18px}
+  .defs{grid-template-columns:1fr 1fr}
+  .slide{justify-content:flex-start}
+}
+@media (max-width:480px){.defs{grid-template-columns:1fr}}
+.readout{min-height:42px;font-size:13.5px;color:var(--mut);margin-top:6px;border-top:1px solid var(--line);padding-top:6px}
+.readout.on{color:var(--ink)}
+.readout b::after{content:' —';font-weight:400}.readout b{margin-right:4px}
+.readout small{display:inline;color:var(--mut);margin:0}
+.readout small::before{content:' · '}
+#aura{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s;background:radial-gradient(circle,rgba(232,89,12,.24) 0%,rgba(255,150,80,.15) 38%,rgba(255,205,160,.07) 60%,transparent 72%);filter:blur(30px);will-change:transform}
+#aura.on{opacity:1}
+.slide{z-index:1}
+.stat,.card{position:relative;overflow:hidden}
+.stat>*,.card>*{position:relative}
+.stat::before,.card::before{content:'';position:absolute;inset:0;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(232,89,12,.16),rgba(255,170,110,.08) 55%,transparent 75%);opacity:0;transition:opacity .25s;pointer-events:none}
+.stat:hover::before,.card:hover::before{opacity:1}
+@media (hover:none),(prefers-reduced-motion:reduce){#aura{display:none}}
+.dalybox{border:1px solid #cfc8bd;background:#fff;border-radius:10px;padding:5px 16px;font-size:16px;line-height:1.3;color:#2b2f3a;white-space:nowrap;margin-right:auto}
+.dalybox b{color:var(--navy);margin-right:6px;font-size:17px}
+header.top .brand{min-width:0}
+@media (max-width:900px){
+  header.top{height:auto;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .dalybox{order:3;flex-basis:100%;white-space:normal}
+  .slide{padding-top:126px}
+  #panel{top:118px}
+}
+.rec-head,.rec{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:12px}
+.rec-head{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);font-weight:600;margin:8px 0 6px}
+.rec-head span:last-child{grid-column:2/4}
+.rec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px;align-items:stretch}
+.rec-main{display:flex;gap:12px;align-items:flex-start}
+.rec-main h3{font-size:17px;margin:0 0 2px;line-height:1.25}
+.rec-main p{margin:0;font-size:14px;color:#3b404c;line-height:1.4}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--below);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.kpi{background:#F6F3EE;border-radius:10px;padding:8px 12px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.kt{font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--mut);font-weight:600}
+.kb{font-size:15px;font-weight:700;color:var(--navy);line-height:1.3}
+.kg{font-size:13px;color:#3b404c}
+#s5 .def{font-size:14.5px;max-width:none;margin:0 0 4px}
+#s5 h2{max-width:none;font-size:clamp(22px,2.4vw,30px);margin-bottom:8px}
+@media (max-width:900px){.rec-head{display:none}.rec{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{border:1px solid #cfc8bd;background:#fff;color:var(--navy);border-radius:999px;padding:8px 20px;font-size:16px;font-weight:600;min-height:40px}
+.tab:hover{background:#f3efe9}
+.tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tabpanel{min-height:330px}
+.tabpanel[hidden]{display:none}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.mini h3{font-size:18px;margin:0 0 4px;color:var(--navy)}
+.mini p{margin:0 0 8px;font-size:16px;color:#3b404c;line-height:1.45}
+.mini.muted{background:#F6F3EE}
+.mini.wide{grid-column:1/-1}
+.chip2{display:inline-block;background:#F6F3EE;border:1px solid var(--line);border-radius:6px;padding:1px 8px;font-size:12.5px;color:var(--mut);margin:2px 6px 2px 0;font-family:ui-monospace,Menlo,Consolas,monospace}
+.mini.muted .chip2{background:#fff}
+.by{font-size:12.5px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 14px}
+.step h3{font-size:18px;margin:8px 0 4px;color:var(--navy)}
+.step p{margin:0;font-size:15px;color:#3b404c;line-height:1.45}
+.step .num{margin:0}
+@media (max-width:900px){.grid2,.grid3,.steps{grid-template-columns:1fr}.tabpanel{min-height:0}}
+.ico{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:12px;background:#FFF1E6;margin-bottom:10px}
+.ico svg{width:26px;height:26px;stroke:var(--below);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#s7{align-items:flex-start}
+.figt{display:block;font-size:13.5px;font-weight:600;color:var(--ink);margin:0 0 2px}
+#s7 h2.close7{font-size:clamp(30px,4vw,52px);line-height:1.12;margin:0 0 14px;max-width:30ch}
+#s7 .close-pre{font-size:clamp(18px,1.9vw,24px);font-weight:700;color:var(--navy);margin:0 0 10px}
+#s7 .close-pre span{color:var(--below)}
+#s7 .thanks7{font-size:clamp(22px,2.4vw,32px);font-weight:700;line-height:1.2;margin:0 0 10px;color:var(--ink)}
+#s7 .thanks7 span{color:var(--below)}
+#s7 h2.big7{font-size:clamp(40px,6vw,76px);line-height:1.05;margin:0 0 10px;max-width:none}
+#s7 h2.big7 span{color:var(--below)}
+#s7 .recap::first-letter{text-transform:uppercase}
+#s7 .recap{font-size:clamp(17px,1.8vw,22px);color:#3b404c;max-width:60ch;margin:6px 0 18px}
+.more{border:0;margin:10px 0 0;padding:0}
+.more summary{font-weight:600;font-size:14px;color:var(--navy);padding:4px 0;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:'+';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--navy);font-size:13px;line-height:1}
+.more[open] summary::before{content:'−'}
+.more-body{padding-top:6px}
+.more-body .def{margin:0 0 8px}.more-body .limit{margin:8px 0 0}
+.msg h2{margin-bottom:16px}
+.src{color:#80858f}
+.readout{border-top:0}
+.terms{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px}
+.terms-l{font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--navy);font-weight:600;margin-right:4px}
+.term{border:1px solid #cfc8bd;background:#fff;color:var(--navy);border-radius:10px;padding:6px 14px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.term::after{content:'?';display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#FFF1E6;color:var(--below);font-size:12px;font-weight:700}
+.term:hover{background:#f3efe9}
+#termdlg{border:0;border-radius:18px;padding:28px 32px 26px;max-width:min(520px,90vw);width:100%;background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);border-top:5px solid var(--below)}
+#termdlg::backdrop{background:rgba(27,29,36,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#termdlg h3{font-size:26px;color:var(--navy);margin:0 0 10px;padding-right:30px}
+#termdlg-b{font-size:18px;line-height:1.5;color:#2b323a}
+#termdlg-b b{color:var(--navy)}
+#termdlg .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--mut);min-width:36px;min-height:36px}
+#termdlg[open]{animation:tdin .18s ease-out}
+@keyframes tdin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#termdlg[open]{animation:none}}
+.hm-slot{display:flex;align-items:center;justify-content:center;align-self:stretch}
+.hm-open{display:inline-flex;align-items:center;gap:10px;border:1.5px solid var(--below);background:#fff;color:var(--below);border-radius:999px;padding:7px 18px 7px 8px;font-size:15.5px;font-weight:700;box-shadow:0 2px 10px rgba(232,89,12,.12)}
+.hm-open:hover{background:#FFF1E6}
+.hm-ico{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--below)}
+.hm-ico svg{width:18px;height:18px;fill:#fff}
+#hmdlg{border:0;border-radius:18px;padding:30px 34px 24px;width:min(640px,92vw);background:#fff;color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.25);border-top:5px solid var(--below)}
+#hmdlg::backdrop{background:rgba(27,29,36,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#hmdlg[open]{animation:tdin .18s ease-out}
+#hmdlg .x{position:absolute;top:10px;right:12px;border:0;background:none;font-size:28px;line-height:1;color:var(--mut);min-width:36px;min-height:36px}
+.hm-h{margin:0 0 4px;font-size:clamp(24px,2.6vw,32px);font-weight:800;line-height:1.15;color:var(--navy);padding-right:30px}
+.hm-h span{color:var(--below)}
+.hm-sub{margin:0 0 18px;font-size:14.5px;color:var(--mut)}
+.hm-block{margin:0 0 14px}
+.hm-k{margin:0 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:var(--navy)}
+.hm-row{display:grid;grid-template-columns:110px 1fr 90px;gap:12px;align-items:center;margin:0 0 8px}
+.hm-n{font-size:15px;color:#3b404c;font-weight:600}.hm-n.b{color:var(--below)}
+.hm-bar{position:relative;height:26px;background:#F3EFE9;border-radius:6px}
+.hm-bar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:6px;min-width:2px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.hm-bar i.a{background:#AEBBD0}.hm-bar i.b{background:#E8590C}
+.hm-flag{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;font-weight:700;color:var(--below);transition:opacity .3s}
+.hm-v{white-space:nowrap;font-size:16px;font-weight:700;color:var(--navy);text-align:right;font-variant-numeric:tabular-nums}.hm-v.b{color:var(--below)}
+.hm-ctrl{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.hm-after{font-size:14.5px;color:var(--ink);font-weight:600}
+.cal-go{font-size:14px;min-height:36px;padding:4px 18px;border-color:var(--below);color:var(--below);font-weight:600}
+.cal-go[aria-pressed="true"]{background:var(--below);border-color:var(--below);color:#fff}
+.cal-note{font-size:12px;color:#80858f;margin:12px 0 0}
+@media (prefers-reduced-motion:reduce){.hm-bar i{transition:none}}
+#s8 .legend i{display:inline-block;width:18px;height:18px;vertical-align:-4px;margin-right:8px;border-radius:4px}
+#s8 .s8leg{font-size:16px;gap:28px;margin:0 0 10px}
+.bm{display:grid;gap:6px;margin:14px 0 6px}
+.bm-row{display:grid;gap:6px;align-items:stretch}
+.bm-h{font-size:12.5px;font-weight:700;color:var(--navy);text-align:center;line-height:1.2;padding:0 2px 4px;align-self:end}
+.bm-l{font-size:14.5px;font-weight:600;color:var(--ink);display:flex;flex-direction:column;justify-content:center;padding-right:8px}
+.bm-l small{font-size:13px;color:var(--mut);font-weight:500}
+.bm-c{border-radius:8px;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+.bm-c.b{background:#E8590C;color:#fff}.bm-c.a{background:#E9EDF3;color:#5B6B8C}
+.bm-row.ours .bm-l{color:var(--below)}
+.m10{align-items:start;margin-top:8px}
+.m10h{font-size:16px;color:var(--navy);margin:0 0 8px}
+.m10t td,.m10t th{font-size:13.5px}
+.m10t tr.flag td{background:#FFF1E6}
+.rtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0 0}
+.rc{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr;column-gap:12px;row-gap:6px;align-items:center;padding:16px 18px 18px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-shadow:0 1px 2px rgba(20,30,60,.04);transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease;min-height:118px}
+.rc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(20,30,60,.10);border-color:#E8590C66}
+.rc:focus-visible{outline:3px solid #E8590C;outline-offset:3px}
+.rc-n{grid-row:1;width:38px;height:38px;border-radius:12px;background:#FFF1E6;color:var(--below);font-weight:800;font-size:19px;display:flex;align-items:center;justify-content:center;transition:background .25s,color .25s}
+.rc-tag{grid-row:1;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.rc-t{grid-column:1/3;font-size:17px;font-weight:700;line-height:1.28;color:var(--navy);padding-right:22px}
+.rc-go{position:absolute;right:16px;bottom:16px;width:9px;height:9px;border-right:2.5px solid var(--below);border-bottom:2.5px solid var(--below);transform:rotate(45deg);transition:transform .25s}
+.rc[aria-selected=true]{background:var(--navy);border-color:var(--navy);box-shadow:0 14px 30px rgba(20,30,60,.22);transform:translateY(-3px)}
+.rc[aria-selected=true] .rc-n{background:var(--below);color:#fff}
+.rc[aria-selected=true] .rc-tag{color:#F4B58A}
+.rc[aria-selected=true] .rc-t{color:#fff}
+.rc[aria-selected=true] .rc-go{border-color:#fff;transform:rotate(225deg)}
+.rc[aria-selected=true]::after{content:'';position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-bottom:0;border-top-color:var(--navy)}
+.rstage{position:relative;margin-top:18px;min-height:190px}
+.rp-empty{height:190px;border:2px dashed #D9D4CC;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:12px;color:var(--mut);font-size:16px;font-weight:500}
+.rp-pulse{width:12px;height:12px;border-radius:50%;background:var(--below);animation:rpulse 1.6s ease-out infinite}
+@keyframes rpulse{0%{box-shadow:0 0 0 0 #E8590C88}100%{box-shadow:0 0 0 14px #E8590C00}}
+.rp{display:grid;grid-template-columns:1fr 1.7fr;gap:22px;background:#fff;border-radius:16px;border:1.5px solid var(--line);border-top:5px solid var(--below);padding:20px 22px;box-shadow:0 12px 30px rgba(20,30,60,.08);animation:rpin .45s cubic-bezier(.2,.8,.2,1)}
+.rp[hidden],.rp-empty[hidden]{display:none}
+.rp-l{display:flex;gap:14px;align-items:flex-start}
+.rp-n{flex:none;font-size:54px;font-weight:800;line-height:.9;color:#FFE0CC}
+.rp-l p{margin:0;font-size:17px;line-height:1.5;color:#2c3140}
+.rp-kh{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--below);font-weight:700;margin:0 0 8px}
+.rp-k{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rp-k .kpi{justify-content:flex-start;padding:12px 14px;border-radius:12px;background:#F6F3EE;border-left:4px solid var(--navy);opacity:0;animation:rpin .45s cubic-bezier(.2,.8,.2,1) forwards}
+.rp-k .kpi:nth-child(1){animation-delay:.12s}.rp-k .kpi:nth-child(2){animation-delay:.24s}
+.rp-k .kb{font-size:17px}
+@keyframes rpin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rp,.rp-k .kpi{animation:none;opacity:1}.rc,.rc-go{transition:none}.rp-pulse{animation:none}}
+@media (max-width:900px){.rtabs{grid-template-columns:1fr}.rp{grid-template-columns:1fr}.rp-k{grid-template-columns:1fr}.rc[aria-selected=true]::after{display:none}}
+</style>
+</head>
+<body>
+<div id="bar" role="progressbar" aria-label="Presentation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+<header class="top">
+  <div class="dalybox" title="Disability-adjusted life year"><b>DALY</b> Years of life lost to early death + years lived with disability</div>
+  <span class="pos" id="pos" aria-live="polite">1 / 7</span>
+  <button class="btn" id="prev" aria-label="Previous section">◀</button>
+  <button class="btn" id="next" aria-label="Next section">▶</button>
+  <button class="btn" id="notesBtn" aria-pressed="false" aria-controls="notes">Presenter notes</button>
+</header>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<main id="main">
+<section class="slide" id="s1" data-title="Hero">
+  <p class="eyebrow">Team C8 · Briefing for the WHO Board · Global, {{y0}}–{{y1}}</p>
+  <div class="hero">
+    <div>
+      <h1>Which women's health conditions get the least research funding per DALY, and how could we close this gap?</h1>
+      <p class="answer"><b>{{nBelow}} conditions</b> fall below the {{bench}} median of funding per DALY. Lifting them to the median would cost about <b>{{totalBn}}</b>, a notional figure over {{y0}}–{{y1}}, not a budget.</p>
+    </div>
+    <div class="hm-slot"><button type="button" class="hm-open" id="hm-open" aria-haspopup="dialog"><span class="hm-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="18" rx="1.2"/><rect x="10" y="9" width="5" height="12" rx="1.2"/><rect x="17" y="18.5" width="5" height="2.5" rx="1"/></svg></span><span>See the gap: harm vs money</span></button></div>
+  </div>
+  <div class="terms" aria-label="Definitions"><span class="terms-l">Key terms</span><button type="button" class="term" data-t="0" aria-haspopup="dialog">DALY</button><div class="term-def" hidden data-title="DALY"><b>Disability-adjusted life year.</b> Years of life lost to early death + years lived with disability, weighted by severity. One DALY = one year of healthy life lost.</div><button type="button" class="term" data-t="1" aria-haspopup="dialog">Funding per DALY</button><div class="term-def" hidden data-title="Funding per DALY">Research funding ÷ the condition's DALYs.</div><button type="button" class="term" data-t="2" aria-haspopup="dialog">Median benchmark</button><div class="term-def" hidden data-title="Median benchmark">{{bench}} per DALY, the median of nine WEF conditions. <b>Assumption:</b> below it = "underfunded".</div><button type="button" class="term" data-t="3" aria-haspopup="dialog">Cost to median</button><div class="term-def" hidden data-title="Cost to median">(Benchmark − funding per DALY) × DALYs, in USD bn.</div></div>
+  <p class="src">The {{nCond}} conditions with IHME data are {{share0}} of global DALYs in {{y0}} and {{share1}} in {{y1}}. Sources: core_master_2019_2023.csv; share_of_total_burden_by_year.csv.</p>
+</section>
+
+<section class="slide" id="s2" data-title="The gap">
+  <div class="split">
+    <div class="msg">
+      <p class="eyebrow">Board question 1 of 3 · Key insights</p>
+      <h2>Four conditions fall below the median; premenstrual syndrome receives {{pms.gap}} less</h2>
+      <details class="more"><summary>How to read it</summary><div class="more-body"><p class="def"><b>Gap multiple:</b> benchmark ÷ funding per DALY. The dashed line is the {{bench}} median.</p>
+      <p class="limit">Menopause counts toward the {{bench}} median but has no IHME cause, so it has no DALYs and no cost.</p></div></details>
+      <details class="filt"><summary>Filter by condition</summary><div class="chips" id="filters" role="group" aria-label="Filter conditions"></div></details>
+    </div>
+    <figure class="ev">
+      <div class="legend"><span><i class="b"></i>Below median</span><span><i class="a" style="border:1px solid #8D9BB5"></i>At or above median</span><span class="hintx">Click a bar for details</span></div>
+      <div class="chart" id="chart-gap"></div><div class="readout">Hover or focus a mark for exact values. Click it for details.</div>
+      <figcaption class="src"><span class="figt">Figure 1 – Research funding per DALY by condition, {{y0}}–{{y1}}, against the {{bench}} median</span>Source: core_master_2019_2023.csv · DALYs {{y0}}–{{y1}} (IHME GBD 2023) · funding from WEF / World RePORT, cumulative 2019–2023 · global.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s4" data-title="The driver">
+  <div class="split">
+    <div class="msg">
+      <p class="eyebrow">Board question 2 of 3 · What is driving them?</p>
+      <h2><span class="hyp">HYPOTHESIS</span>Thin research pipelines are associated with low funding per DALY</h2>
+      <details class="more"><summary>How to read it, and why it is not a finding</summary><div class="more-body"><p class="def">Pipeline assets: candidates in development ({{pipYear}} snapshot). Each dot is one condition.</p>
+      <p class="limit"><b>Not a finding.</b> Rank correlation {{rho}} on {{nCond}} points: association, not cause. Breast cancer: {{brc.trials}} trials, {{brc.assets}} assets. Premenstrual syndrome: {{pms.trials}} trials, {{pms.assets}} assets.</p></div></details>
+      <details class="filt"><summary>Context, not evidence: how much of the research split its results by women and men</summary>
+        <p class="def" style="margin-top:6px">Trials completed in 2022. Share of trials whose published results were broken down by sex. Only two conditions were assessed.</p>
+        <div class="chart" id="chart-sd"></div><div class="readout">Hover or focus a mark for exact values. Click it for details.</div>
+        <p class="src">Share of trials that reported results separately for women and men, {{sdYear}}. Source: core_master_2019_2023.csv, sex_disaggregated_pct_{{sdYear}} · only two conditions have a value.</p></details>
+    </div>
+    <figure class="ev">
+      <div class="chart" id="chart-driver"></div><div class="readout">Hover or focus a mark for exact values. Click it for details.</div>
+      <figcaption class="src"><span class="figt">Figure 2 – Funding per DALY vs pipeline assets per million DALYs, {{nCond}} conditions (pipeline {{pipYear}})</span>Source: core_master_2019_2023.csv · pipeline {{pipYear}} · funding cumulative 2019–2023; trial counts active 1 Jun 2023 to 31 May 2024 · {{nCond}} conditions · global.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s3" data-title="The size">
+  <div class="split">
+    <div class="msg">
+      <p class="eyebrow">Board question 3 of 3 · What should the WHO do next?</p>
+      <h2>Lifting four conditions to the median costs about {{totalBn}}, {{ihdPct}} of it ischemic heart disease</h2>
+      <details class="more"><summary>How it is calculated, and limits</summary><div class="more-body"><p class="def"><b>Cost to median:</b> (benchmark − funding per DALY) × DALYs, in USD bn. Hover a bar to see the DALYs behind each cost.</p>
+      <p class="limit" id="size-note"></p></div></details>
+    </div>
+    <figure class="ev">
+      <div class="chart" id="chart-size"></div><div class="readout">Hover or focus a mark for exact values. Click it for details.</div>
+      <figcaption class="src"><span class="figt">Figure 3 – Estimated cost to bring each below-median condition to the median (USD bn, {{y0}}–{{y1}} DALYs)</span>Source: core_master_2019_2023.csv · DALYs {{y0}}–{{y1}}, both sexes (IHME GBD 2023) · global.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="slide" id="s5" data-title="Recommendation">
+  <p class="eyebrow">Board question 3 of 3 · What should the WHO do next?</p>
+  <h2>Three actions for the WHO to direct and mobilise research investment</h2>
+  <details class="more"><summary>Why the WHO directs rather than funds</summary><div class="more-body"><p class="def">The WHO sets research priorities and coordinates funders; it does not fund research at this scale itself. We show where research is underfunded, so it can decide which public and private institutions to approach.</p></div></details>
+  <div class="rtabs" role="tablist" aria-label="Recommendations">
+    <button class="rc" type="button" role="tab" id="rc1" aria-selected="false" aria-controls="rp1" data-i="1">
+      <span class="rc-n">1</span><span class="rc-tag">Funding</span><span class="rc-t">Prioritise investment in underfunded women's health conditions</span><span class="rc-go" aria-hidden="true"></span>
+    </button>
+    <button class="rc" type="button" role="tab" id="rc2" aria-selected="false" aria-controls="rp2" data-i="2">
+      <span class="rc-n">2</span><span class="rc-tag">Pipeline</span><span class="rc-t">Strengthen the women's health research pipeline</span><span class="rc-go" aria-hidden="true"></span>
+    </button>
+    <button class="rc" type="button" role="tab" id="rc3" aria-selected="false" aria-controls="rp3" data-i="3">
+      <span class="rc-n">3</span><span class="rc-tag">Evidence</span><span class="rc-t">Improve clinical evidence and address research gaps in ischemic heart disease and migraine</span><span class="rc-go" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="rstage">
+    <div class="rp-empty" id="rp0"><span class="rp-pulse"></span>Click a recommendation to see the details and how we will measure success.</div>
+    <div class="rp" role="tabpanel" id="rp1" aria-labelledby="rc1" hidden>
+      <div class="rp-l"><span class="rp-n">1</span><p>Start with premenstrual syndrome and post-partum hemorrhage: the largest gaps among women-specific conditions. Reaching the median is about {{optB}} ({{optBPct}} of the gap).</p></div>
+      <div class="rp-r"><div class="rp-kh">How we will measure success</div><div class="rp-k">
+        <div class="kpi"><div class="kt">Funding per DALY</div><div class="kb">PMS {{pms.fpd}} · PPH {{pph.fpd}}</div><div class="kg">Baseline, reviewed annually</div></div>
+        <div class="kpi"><div class="kt">Funding commitments</div><div class="kb">New multi-year funding commitments, compared with the {{optB}} gap</div><div class="kg">Target: commitments covering the {{optB}} gap by 2030, reviewed annually</div></div>
+      </div></div>
+    </div>
+    <div class="rp" role="tabpanel" id="rp2" aria-labelledby="rc2" hidden>
+      <div class="rp-l"><span class="rp-n">2</span><p>Thinner pipelines are associated with lower funding per DALY. Encourage new candidates and their progress.</p></div>
+      <div class="rp-r"><div class="rp-kh">How we will measure success</div><div class="rp-k">
+        <div class="kpi"><div class="kt">Pipeline assets per million DALYs</div><div class="kb">{{pipLo}} to {{pipHi}} for the {{nBelow}} below-median conditions ({{pipYear}} baseline)</div><div class="kg">Target: increase for each of the {{nBelow}} by 2030, reviewed annually</div></div>
+        <div class="kpi"><div class="kt">National research strategies</div><div class="kb">Member States including these conditions in their national health research strategies</div><div class="kg">Shows where targeted support is needed</div></div>
+      </div></div>
+    </div>
+    <div class="rp" role="tabpanel" id="rp3" aria-labelledby="rc3" hidden>
+      <div class="rp-l"><span class="rp-n">3</span><p>Together {{ihdMigPct}} of the gap. Only {{ihd.sd}} and {{mig.sd}} of trials report by sex. Ask funders to require it.</p></div>
+      <div class="rp-r"><div class="rp-kh">How we will measure success</div><div class="rp-k">
+        <div class="kpi"><div class="kt">New trials reporting results by sex</div><div class="kb">Heart disease {{ihd.sd}} · Migraine {{mig.sd}} ({{sdYear}})</div><div class="kg">Target: increase both shares every year to 2030, tracked with a consistent data source</div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="weigh">The WHO must weigh each gap against its cost. The money comes from the funders it mobilises, not from the WHO itself.</div>
+  <p class="src">Source: core_master_2019_2023.csv · costs on {{y0}}–{{y1}} DALYs · pipeline {{pipYear}} · sex reporting {{sdYear}} · global. KPI targets are our proposals. This is a descriptive snapshot, not a forecast.</p>
+</section>
+
+<section class="slide" id="s7" data-title="Questions">
+  <p class="eyebrow">Team C8 · Nova SBE Data Visualization for Business Analytics Datathon</p>
+  <p class="close-pre">A third of the harm. <span>Less than a thousandth of the money.</span></p>
+  <h2 class="close7">Put premenstrual syndrome and post-partum hemorrhage on the WHO research agenda this year</h2>
+  <p class="thanks7">Thank you. <span>Questions?</span></p>
+  <p class="recap">{{nBelow}} conditions fall below the {{bench}} median of funding per DALY, and we propose three actions for the WHO.</p>
+  <footer>Data: IHME GBD 2023; World Economic Forum (funding from World RePORT). Team C8, Nova SBE.</footer>
+</section>
+
+<section class="slide" id="s6" data-title="Method and sources">
+  <p class="eyebrow">Method and sources</p>
+  <h2>How we built this, and what it cannot tell you</h2>
+  <div class="tabs" role="tablist" aria-label="Method and sources">
+    <button class="tab" role="tab" id="t-data" aria-controls="p-data" aria-selected="true">Data</button>
+    <button class="tab" role="tab" id="t-steps" aria-controls="p-steps" aria-selected="false" tabindex="-1">Steps</button>
+    <button class="tab" role="tab" id="t-assume" aria-controls="p-assume" aria-selected="false" tabindex="-1">Assumptions</button>
+    <button class="tab" role="tab" id="t-limits" aria-controls="p-limits" aria-selected="false" tabindex="-1">Limits</button>
+    <button class="tab" role="tab" id="t-ai" aria-controls="p-ai" aria-selected="false" tabindex="-1">AI use</button>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-data" aria-labelledby="t-data">
+    <div class="grid2">
+      <div class="mini"><h3>Main table: one row per condition</h3><p>Funding (WEF, World RePORT) cumulative 2019–2023; DALYs (IHME GBD 2023) {{y0}}–{{y1}}; trials active 1 Jun 2023 to 31 May 2024; pipeline {{pipYear}}; sex-disaggregated trials completed {{sdYear}}.</p><span class="chip2">core_master_2019_2023.csv</span><span class="by">IHME GBD 2023 · WEF / World RePORT</span></div>
+      <div class="mini"><h3>Share of global burden</h3><p>The {{nCond}} conditions compared with all causes of disease, both sexes, {{y0}}–{{y1}}.</p><span class="chip2">share_of_total_burden_by_year.csv</span></div>
+      <div class="mini"><h3>Women and men detail</h3><p>DALYs by condition, sex and year. We use it to cross-check the main table and the female share.</p><span class="chip2">ihme_cause_sex_year.csv</span><span class="chip2">ihme_all_causes_sex_year.csv</span></div>
+      <div class="mini muted"><h3>Death-rate context</h3><p>Mortality over time. Context only. It is not part of our argument.</p><span class="chip2">mortality_clean.csv</span></div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-steps" aria-labelledby="t-steps" hidden>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><h3>Match</h3><p>Match each WEF condition to an IHME cause and add up its DALYs.</p></div>
+      <div class="step"><span class="num">2</span><h3>Divide</h3><p>Research funding ÷ DALYs gives funding per DALY.</p></div>
+      <div class="step"><span class="num">3</span><h3>Benchmark</h3><p>Set the {{bench}} median (cervical cancer). Mark what falls below it.</p></div>
+      <div class="step"><span class="num">4</span><h3>Measure</h3><p>Work out the gap multiple and the cost to median. Add up the four costs.</p></div>
+      <div class="step"><span class="num">5</span><h3>Check</h3><p>Cross-check every number in code. The results are in the browser console.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-assume" aria-labelledby="t-assume" hidden>
+    <div class="grid3">
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7l-3 7a3 3 0 0 0 6 0z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0z"/><line x1="8" y1="21" x2="16" y2="21"/></svg></span><h3>Fair comparison</h3><p>Funding per DALY is a fair way to compare conditions of different size.</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><h3>The right target</h3><p>{{bench}} is the right target. It is a team-set median of nine WEF conditions.</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span><h3>Matching causes</h3><p>Post-partum hemorrhage (WEF) is the same as maternal hemorrhage (IHME).</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-limits" aria-labelledby="t-limits" hidden>
+    <div class="grid2">
+      <div class="mini wide"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg></span><h3>Time periods</h3><p>Funding per DALY is cumulative 2019–2023. Trial counts are active trials with female enrollees, 1 June 2023 to 31 May 2024. Pipeline assets are a 2024 snapshot, and the platform does not state the year of its DALY column. The analysis is descriptive: the data is a snapshot and does not cover earlier trends, so it cannot forecast.</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><line x1="8" y1="12" x2="16" y2="12"/></svg></span><h3>Menopause</h3><p>It is ranked by WEF but has no IHME cause, so it has no cost.</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><h3>Both sexes</h3><p>Ischemic heart disease DALYs count women and men ({{ihd.female}} female).</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span><h3>A hypothesis</h3><p>The pipeline link comes from {{nCond}} data points. It is not a cause.</p></div>
+      <div class="mini"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><h3>Scale, not budget</h3><p>The WHO coordinates rather than funds. Costs show the scale of the gap. KPI targets are our proposals.</p></div>
+    </div>
+  </div>
+  <div class="tabpanel" role="tabpanel" id="p-ai" aria-labelledby="t-ai" hidden>
+    <div class="grid2"><div class="mini"><h3>AI tools acknowledgement</h3><p>Claude (Anthropic) helped write the code and draft the text. Numbers come from the CSV files and are checked by code. The team is responsible for the content.</p></div></div>
+  </div>
+  <footer>Data: IHME GBD 2023; World Economic Forum (funding from World RePORT). Team C8, Nova SBE.</footer>
+</section>
+<section class="slide" id="s8" data-title="DALYs per condition">
+  <div class="split">
+    <div class="msg">
+      <p class="eyebrow">Backup · Only if asked in Q&amp;A</p>
+      <h2>How much healthy life each condition takes</h2>
+      <p class="def">Total DALYs (years of healthy life lost) per condition, {{y0}}–{{y1}}, split into women and men. Ischemic heart disease, migraine and breast cancer include men; the other five affect women only.</p>
+      <p class="limit">Menopause has no IHME cause, so it has no DALYs and is not shown.</p>
+    </div>
+    <figure class="ev">
+      <div class="legend s8leg"><span><i style="background:#1F2A44"></i><b>Women</b> = dark bar</span><span><i style="background:#C9D1DE;border:1px solid #8D9BB5"></i><b>Men</b> = light bar</span></div>
+      <div class="chart" id="chart-daly"></div>
+      <figcaption class="src"><span class="figt">Backup – DALYs per condition by sex, {{y0}}–{{y1}} (millions)</span>Source: ihme_cause_sex_year.csv (IHME GBD 2023), summed over {{y0}}–{{y1}} · global · totals match core_master_2019_2023.csv.</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="slide" id="s9" data-title="Benchmark choice">
+  <p class="eyebrow">Backup · Only if asked in Q&amp;A</p>
+  <h2>Whichever benchmark we use, the same four conditions fall below it</h2>
+  <p class="def">Each row is a different benchmark. Orange cells are conditions whose funding per DALY is below that benchmark.</p>
+  <div class="bm" id="bm-grid" role="table" aria-label="Conditions below each benchmark"></div>
+  <p class="limit">Our benchmark is the {{bench}} median of the nine WEF conditions, which is cervical cancer. Menopause has no funding per DALY in our data, so the alternatives use the eight conditions we can measure.</p>
+  <p class="src">Source: core_master_2019_2023.csv · funding per DALY, cumulative {{y0}}–{{y1}} · global.</p>
+</section>
+<section class="slide" id="s10" data-title="Matching the sources">
+  <p class="eyebrow">Backup · Only if asked in Q&amp;A</p>
+  <h2>How we matched the sources</h2>
+  <div class="two m10">
+    <div>
+      <h3 class="m10h">Conditions: WEF list → IHME cause</h3>
+      <table class="src-t m10t" id="m10-cond"><thead><tr><th>WEF condition</th><th>IHME cause</th><th>Match</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h3 class="m10h">Measures: where each number comes from</h3>
+      <table class="src-t m10t"><thead><tr><th>Measure</th><th>Source</th><th>Period</th></tr></thead><tbody>
+        <tr><td>Research funding</td><td>WEF Women's Health Impact Tracking, from World RePORT grants (mainly public, NIH-linked)</td><td>Cumulative 2019–2023</td></tr>
+        <tr><td>DALYs (healthy life lost)</td><td>IHME GBD 2023, both sexes, global</td><td>{{y0}}–{{y1}}</td></tr>
+        <tr><td>Active trials</td><td>WEF platform</td><td>1 Jun 2023 to 31 May 2024</td></tr>
+        <tr><td>Pipeline assets</td><td>WEF platform</td><td>{{pipYear}} snapshot</td></tr>
+        <tr><td>Trials reporting by sex</td><td>WEF platform, two conditions only</td><td>Completed in {{sdYear}}</td></tr>
+      </tbody></table>
+      <p class="limit">Funding from industry, private investors and local programmes is likely under-captured, so the gaps describe public research funding.</p>
+    </div>
+  </div>
+  <p class="src">Sources: core_master_2019_2023.csv; ihme_cause_sex_year.csv · global.</p>
+</section>
+</main>
+
+<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="pt" tabindex="-1">
+  <button class="x" id="pclose" aria-label="Close panel (Esc)">×</button>
+  <div id="pbody"></div>
+  <div class="acts"><button class="btn" id="pback">Back to overview</button><button class="btn" id="pclose2">Close (Esc)</button></div>
+</aside>
+<div id="aura" aria-hidden="true"></div>
+<div id="notes" hidden aria-live="polite"></div>
+<dialog id="hmdlg" aria-labelledby="hm-h">
+  <button class="x" id="hmdlg-x" aria-label="Close (Esc)">×</button>
+  <p class="hm-h" id="hm-h">A third of the harm.<br><span>Less than a thousandth of the money.</span></p>
+  <p class="hm-sub">Premenstrual syndrome compared with breast cancer, {{y0}}–{{y1}}</p>
+  <div class="hm-block">
+    <p class="hm-k">Healthy life lost</p>
+    <div class="hm-row"><span class="hm-n">Breast cancer</span><span class="hm-bar"><i class="a" id="hm-b0"></i></span><span class="hm-v" id="hm-v0"></span></div>
+    <div class="hm-row"><span class="hm-n b">PMS</span><span class="hm-bar"><i class="b" id="hm-b1"></i></span><span class="hm-v b" id="hm-v1"></span></div>
+  </div>
+  <div class="hm-block">
+    <p class="hm-k">Research money</p>
+    <div class="hm-row"><span class="hm-n">Breast cancer</span><span class="hm-bar"><i class="a" id="hm-b2"></i></span><span class="hm-v" id="hm-v2"></span></div>
+    <div class="hm-row"><span class="hm-n b">PMS</span><span class="hm-bar"><i class="b" id="hm-b3"></i><em class="hm-flag" id="hm-flag">barely visible</em></span><span class="hm-v b" id="hm-v3"></span></div>
+  </div>
+  <div class="hm-ctrl"><button class="btn cal-go" id="hm-go" aria-pressed="false">Fund PMS at the typical rate</button><span class="hm-after" id="hm-after" aria-live="polite"></span></div>
+  <p class="cal-note">Healthy life lost = DALYs; research money = funding per DALY × DALYs. Typical rate = the {{bench}} median. Source: core_master_2019_2023.csv.</p>
+</dialog>
+<dialog id="termdlg" aria-labelledby="termdlg-t"><button class="x" id="termdlg-x" aria-label="Close (Esc)">×</button><p class="eyebrow">Key term</p><h3 id="termdlg-t"></h3><div id="termdlg-b"></div></dialog>
+
+<script>
+const RAW = {"core": "condition,ihme_match,dalys_2019_2023_both,female_share_pct,funding_per_daly_usd,gap_multiple_vs_benchmark,below_median,cost_to_median_usd_bn,pipeline_assets_2024,assets_per_million_dalys_2024,trials_total,sex_disaggregated_pct_2022\nIschemic heart disease,Ischemic heart disease,922352793,38.7,59.75062416,2.2,yes,64.33,13.0,0.07,666,17.0\nMigraine,Migraine,200133767,69.0,23.22960146,5.6,yes,21.27,10.0,0.23,147,7.0\nPremenstrual syndrome,Premenstrual syndrome,40778362,100.0,0.878111841,147.5,yes,5.24,3.0,0.37,62,n/a\nEndometriosis,Endometriosis,9147599,100.0,180.2463871,0.7,no,0.0,10.0,4.88,148,n/a\nPost-partum hemorrhage,Maternal hemorrhage,17168386,100.0,25.08319296,5.2,yes,1.79,3.0,1.02,44,n/a\nMaternal hypertensive disorders,Maternal hypertensive disorders,16196470,100.0,216.0625288,0.6,no,0.0,5.0,2.02,105,n/a\nBreast cancer,Breast cancer,112886661,98.0,393.4043594,0.3,no,0.0,248.0,12.02,1697,n/a\nCervical cancer,Cervical cancer,60782457,100.0,129.4982324,1.0,no,0.0,22.0,2.22,292,n/a\n", "share": "year,eight_conditions_dalys,ihme_all_causes_dalys,share_of_ihme_total_pct\n2019,264186095,2637383006,10.02\n2020,264537524,2787604306,9.49\n2021,280335813,2969485681,9.44\n2022,282797977,2810005873,10.06\n2023,287589086,2799135266,10.27\n", "cause": "cause,sex,year,dalys\nBreast cancer,Both,2019,20750168.813900005\nBreast cancer,Both,2020,21295721.323879343\nBreast cancer,Both,2021,22533031.393403165\nBreast cancer,Both,2022,23692583.124863103\nBreast cancer,Both,2023,24615156.206677444\nBreast cancer,Female,2019,20349340.194943875\nBreast cancer,Female,2020,20881602.3261934\nBreast cancer,Female,2021,22082057.097137462\nBreast cancer,Female,2022,23227482.386868957\nBreast cancer,Female,2023,24139628.527709465\nBreast cancer,Male,2019,400828.61895613465\nBreast cancer,Male,2020,414118.99768597865\nBreast cancer,Male,2021,450974.29626569146\nBreast cancer,Male,2022,465100.73799414135\nBreast cancer,Male,2023,475527.6789679804\nCervical cancer,Both,2019,11274564.577207556\nCervical cancer,Both,2020,11382588.161457509\nCervical cancer,Both,2021,12109656.0780394\nCervical cancer,Both,2022,12754390.70390306\nCervical cancer,Both,2023,13261257.46979627\nCervical cancer,Female,2019,11274564.577207556\nCervical cancer,Female,2020,11382588.161457509\nCervical cancer,Female,2021,12109656.0780394\nCervical cancer,Female,2022,12754390.70390306\nCervical cancer,Female,2023,13261257.46979627\nEndometriosis,Both,2019,1813191.5699170216\nEndometriosis,Both,2020,1809227.3685270927\nEndometriosis,Both,2021,1807034.9591933163\nEndometriosis,Both,2022,1810786.6802316892\nEndometriosis,Both,2023,1907358.8629310543\nEndometriosis,Female,2019,1813191.5699170216\nEndometriosis,Female,2020,1809227.3685270927\nEndometriosis,Female,2021,1807034.9591933163\nEndometriosis,Female,2022,1810786.6802316892\nEndometriosis,Female,2023,1907358.8629310543\nIschemic heart disease,Both,2019,175862229.12889427\nIschemic heart disease,Both,2020,175471174.76627624\nIschemic heart disease,Both,2021,189218751.42139408\nIschemic heart disease,Both,2022,189390534.66711816\nIschemic heart disease,Both,2023,192410102.70000544\nIschemic heart disease,Female,2019,69080215.57288764\nIschemic heart disease,Female,2020,68198871.18200552\nIschemic heart disease,Female,2021,72249976.53211915\nIschemic heart disease,Female,2022,73069772.95794122\nIschemic heart disease,Female,2023,74731115.08185947\nIschemic heart disease,Male,2019,106782013.55600671\nIschemic heart disease,Male,2020,107272303.58427076\nIschemic heart disease,Male,2021,116968774.88927498\nIschemic heart disease,Male,2022,116320761.70917682\nIschemic heart disease,Male,2023,117678987.61814608\nMaternal hemorrhage,Both,2019,3786404.165349678\nMaternal hemorrhage,Both,2020,3558173.727688001\nMaternal hemorrhage,Both,2021,3334052.980271603\nMaternal hemorrhage,Both,2022,3306057.2646155464\nMaternal hemorrhage,Both,2023,3183697.752754391\nMaternal hemorrhage,Female,2019,3786404.165349678\nMaternal hemorrhage,Female,2020,3558173.727688001\nMaternal hemorrhage,Female,2021,3334052.980271603\nMaternal hemorrhage,Female,2022,3306057.2646155464\nMaternal hemorrhage,Female,2023,3183697.752754391\nMaternal hypertensive disorders,Both,2019,3431429.197510707\nMaternal hypertensive disorders,Both,2020,3323557.7391557805\nMaternal hypertensive disorders,Both,2021,3187977.524266262\nMaternal hypertensive disorders,Both,2022,3168843.521702589\nMaternal hypertensive disorders,Both,2023,3084661.6154343844\nMaternal hypertensive disorders,Female,2019,3431429.197510707\nMaternal hypertensive disorders,Female,2020,3323557.7391557805\nMaternal hypertensive disorders,Female,2021,3187977.524266262\nMaternal hypertensive disorders,Female,2022,3168843.521702589\nMaternal hypertensive disorders,Female,2023,3084661.6154343844\nMaternal hypertensive disorders,Male,2019,0.0\nMaternal hypertensive disorders,Male,2020,0.0\nMaternal hypertensive disorders,Male,2021,0.0\nMaternal hypertensive disorders,Male,2022,0.0\nMaternal hypertensive disorders,Male,2023,0.0\nMigraine,Both,2019,39216520.50662043\nMigraine,Both,2020,39595565.52540109\nMigraine,Both,2021,39986592.51704006\nMigraine,Both,2022,40454124.5221328\nMigraine,Both,2023,40880963.71393952\nMigraine,Female,2019,27091834.189955752\nMigraine,Female,2020,27327278.43582116\nMigraine,Female,2021,27583233.6209858\nMigraine,Female,2022,27893845.21882157\nMigraine,Female,2023,28169960.851383243\nMigraine,Male,2019,12124686.316664658\nMigraine,Male,2020,12268287.089579916\nMigraine,Male,2021,12403358.896054251\nMigraine,Male,2022,12560279.30331124\nMigraine,Male,2023,12711002.862556262\nPremenstrual syndrome,Both,2019,8051586.606811395\nPremenstrual syndrome,Both,2020,8101514.925424501\nPremenstrual syndrome,Both,2021,8158716.578382205\nPremenstrual syndrome,Both,2022,8220656.71543857\nPremenstrual syndrome,Both,2023,8245887.625417713\nPremenstrual syndrome,Female,2019,8051586.606811395\nPremenstrual syndrome,Female,2020,8101514.925424501\nPremenstrual syndrome,Female,2021,8158716.578382205\nPremenstrual syndrome,Female,2022,8220656.71543857\nPremenstrual syndrome,Female,2023,8245887.625417713\n", "allc": "sex,year,dalys\nMale,2022,1484035333.7311902\nFemale,2022,1325970538.9572363\nBoth,2022,2810005872.688428\nMale,2019,1395864606.4346845\nFemale,2019,1241518399.0960052\nBoth,2019,2637383005.530689\nMale,2020,1482920473.8388665\nFemale,2020,1304683831.678475\nBoth,2020,2787604305.517341\nMale,2023,1472089970.964427\nFemale,2023,1327045295.3349266\nBoth,2023,2799135266.2993536\nMale,2021,1588163765.1781409\nFemale,2021,1381321915.4474726\nBoth,2021,2969485680.625612\n"};
+(function(){
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---------- parse CSV ---------- */
+function csv(t){const L=t.trim().split(/\r?\n/);const h=L[0].split(',');return{head:h,rows:L.slice(1).map(l=>{const c=l.split(',');const o={};h.forEach((k,i)=>o[k]=c[i]);return o;})};}
+const num=v=>{const n=parseFloat(v);return isNaN(n)?null:n};
+const T={core:csv(RAW.core),share:csv(RAW.share),cause:csv(RAW.cause),allc:csv(RAW.allc)};
+const ID={'Ischemic heart disease':'ihd','Migraine':'mig','Premenstrual syndrome':'pms','Endometriosis':'endo','Post-partum hemorrhage':'pph','Maternal hypertensive disorders':'htn','Breast cancer':'brc','Cervical cancer':'cvx'};
+const pipCol=T.core.head.find(h=>/^assets_per_million_dalys_\d{4}$/.test(h)), sdCol=T.core.head.find(h=>/^sex_disaggregated_pct_\d{4}$/.test(h)), pipAssetsCol=T.core.head.find(h=>/^pipeline_assets_\d{4}$/.test(h));
+const C=T.core.rows.map(r=>({id:ID[r.condition],name:r.condition,match:r.ihme_match,dalys:num(r.dalys_2019_2023_both),female:num(r.female_share_pct),fpd:num(r.funding_per_daly_usd),gap:num(r.gap_multiple_vs_benchmark),below:r.below_median==='yes',cost:num(r.cost_to_median_usd_bn),assets:num(r[pipAssetsCol]),apm:num(r[pipCol]),trials:num(r.trials_total),sd:num(r[sdCol])}));
+const byId=Object.fromEntries(C.map(c=>[c.id,c]));
+const BENCH=byId.cvx.fpd;
+const SH=T.share.rows.map(r=>({y:+r.year,e:num(r.eight_conditions_dalys),a:num(r.ihme_all_causes_dalys),p:num(r.share_of_ihme_total_pct)})).sort((a,b)=>a.y-b.y);
+const Y0=SH[0].y,Y1=SH[SH.length-1].y;
+const below=C.filter(c=>c.below).sort((a,b)=>b.cost-a.cost);
+const TOTAL=below.reduce((s,c)=>s+c.cost,0);
+const byF=[...C].sort((a,b)=>b.fpd-a.fpd);
+const lo=byF[byF.length-1],hi=byF[0];
+/* ---------- formatters ---------- */
+const usd2=v=>'$'+v.toFixed(2), bn1=v=>'$'+v.toFixed(1)+'bn', M1=v=>(v/1e6).toFixed(1)+'M', x1=v=>v.toFixed(1)+'×', pct0=v=>Math.round(v)+'%', pct1=v=>v.toFixed(1)+'%', intf=v=>v.toLocaleString('en-US');
+function rank(a){const s=[...a].map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]);const r=[];s.forEach((p,k)=>r[p[1]]=k+1);return r;}
+const rx=rank(C.map(c=>c.apm)),ry=rank(C.map(c=>c.fpd));
+const rho=1-6*rx.reduce((s,v,i)=>s+(v-ry[i])**2,0)/(C.length*(C.length**2-1));
+const D={y0:Y0,y1:Y1,bench:usd2(BENCH),fmin:usd2(lo.fpd),fmax:usd2(hi.fpd),minName:lo.name.toLowerCase(),maxName:hi.name.toLowerCase(),ratio:Math.round(hi.fpd/lo.fpd)+'×',nBelow:below.length,nCond:C.length,total:TOTAL.toFixed(1),totalBn:bn1(TOTAL),share0:pct1(SH[0].p),share1:pct1(SH[SH.length-1].p),ihdPct:pct0(byId.ihd.cost/TOTAL*100),pmsPct:pct1(byId.pms.cost/TOTAL*100),rho:rho.toFixed(2),pipYear:pipCol.match(/\d{4}/)[0],sdYear:sdCol.match(/\d{4}/)[0]};
+// Only Premenstrual syndrome etc. words below are labels, never numbers
+D.nBelow=['zero','one','two','three','four','five','six','seven','eight','nine'][below.length]; D.nCond=['zero','one','two','three','four','five','six','seven','eight','nine'][C.length];
+D.nWef=['zero','one','two','three','four','five','six','seven','eight','nine','ten'][C.length+1];D.nBelowN=below.length;D.nCondN=C.length;D.belowPct=pct0(below.length/C.length*100);D.loName=lo.name;const lm=lo.fpd/BENCH*100;D.loOfMed=(lm<10?lm.toFixed(1):Math.round(lm))+'%';
+C.forEach(c=>{D[c.id+'.gap']=x1(c.gap);D[c.id+'.fpd']=usd2(c.fpd);D[c.id+'.cost']=bn1(c.cost);D[c.id+'.dalys']=M1(c.dalys);D[c.id+'.assets']=intf(c.assets);D[c.id+'.trials']=intf(c.trials);D[c.id+'.female']=pct1(c.female);D[c.id+'.apm']=c.apm.toFixed(2);D[c.id+'.sd']=c.sd==null?'n/a':pct0(c.sd);});
+const cost=ids=>ids.reduce((s,i)=>s+byId[i].cost,0);
+D.optB=bn1(cost(['pms','pph']));D.optBPct=pct1(cost(['pms','pph'])/TOTAL*100);
+D.ihdMigPct=pct1(cost(['ihd','mig'])/TOTAL*100);const bp=below.map(c=>c.apm);D.pipLo=Math.min(...bp).toFixed(2);D.pipHi=Math.max(...bp).toFixed(2);D.optC=bn1(cost(['pms','pph','mig']));D.optCPct=pct1(cost(['pms','pph','mig'])/TOTAL*100);
+{const fv=C.map(c=>c.fpd),mean=a=>a.reduce((s,v)=>s+v,0)/a.length,med=a=>{const q=[...a].sort((x,y)=>x-y),n=q.length;return n%2?q[(n-1)/2]:(q[n/2-1]+q[n/2])/2;};
+ D.bmMean8=usd2(mean(fv));D.bmMed8=usd2(med(fv));D.bmMean7=usd2(mean(C.filter(c=>c.id!=='brc').map(c=>c.fpd)));
+ window.__BM=[['Our benchmark','median of nine WEF conditions',BENCH,true],['Average','of the eight with data',mean(fv)],['Median','of the eight with data',med(fv)],['Average without breast cancer','seven conditions',mean(C.filter(c=>c.id!=='brc').map(c=>c.fpd))]];}
+const used={};
+const fill=s=>s.replace(/\{\{([\w.]+)\}\}/g,(m,k)=>{if(!(k in D))throw new Error('missing '+k);used[k]=(used[k]||0)+1;return D[k];});
+/* ---------- notes ---------- */
+const NOTES=[
+['0:00–0:45 · Problem: the decision and why it matters',['We advise the WHO Board on one decision: where to direct and mobilise research investment for women\'s health.','Our question: which women\'s health conditions get the least research funding per DALY, and how could we close this gap?','A DALY is one year of healthy life lost. Funding per DALY lets us compare big and small conditions fairly.','The answer in one line: {{nBelow}} conditions fall below the {{bench}} median of funding per DALY. Lifting them to the median would cost about {{totalBn}}, a notional figure, not a budget.','{{loName}} gets only {{loOfMed}} of the median. That is {{fmin}} against {{bench}}. Of the {{nWef}} WEF conditions, {{nBelow}} are below the median.','Why it matters: these {{nCond}} conditions account for about {{share1}} of all global DALYs in {{y1}}.','We answer your three questions in order: insights, drivers, next steps.']],
+['0:45–1:45 · Insights and evidence: the gap',['The gap is wide. {{minName}} gets {{fmin}} per DALY. {{maxName}} gets {{fmax}}.','The dashed line is the median, {{bench}}. The orange bars are below it.','Largest gap: premenstrual syndrome, {{pms.gap}} below the median. Then migraine {{mig.gap}}, post-partum hemorrhage {{pph.gap}}, ischemic heart disease {{ihd.gap}}.','Menopause is on the WEF list, but we have no funding value for it. We show it and do not cost it.','Click any bar for the details.']],
+['1:45–2:45 · Driver (labelled as a hypothesis)',['This is a hypothesis. It is not a finding.','Each dot is a condition. Further right means more pipeline assets per million DALYs. Higher means more funding per DALY.','Dots on the left tend to sit lower. The rank correlation is {{rho}} across {{nCond}} conditions. It is an association only.','Breast cancer has {{brc.trials}} trials and {{brc.assets}} assets. Premenstrual syndrome has {{pms.trials}} trials and {{pms.assets}} assets.','How much of the research split its results by women and men? Only two conditions have a figure: {{ihd.sd}} of trials for ischemic heart disease, {{mig.sd}} for migraine. This is context, not evidence.','A thin pipeline could be a result of low funding, not a cause of it.','Trial counts are active trials from mid-2023 to mid-2024; the sex-disaggregation figures are for trials completed in 2022.']],
+['2:45–3:30 · Next steps, part 1: the cost to median',['Now the size in dollars. Lifting all four to the median would cost about {{totalBn}}.','Ischemic heart disease is {{ihd.cost}}. That is {{ihdPct}} of the total. It is a very large condition: {{ihd.dalys}} DALYs.','Migraine is {{mig.cost}}. Premenstrual syndrome is {{pms.cost}}. Post-partum hemorrhage is {{pph.cost}}.','Caution: ischemic heart disease counts both sexes. {{ihd.female}} of its DALYs are in women.']],
+['3:30–4:30 · Next steps, part 2: recommendation and expected impact',["Who we speak to: the WHO Board. The WHO sets priorities and coordinates global health research. It does not fund research at this scale itself.","So the decision is where the WHO should direct and mobilise research investment. We are the back-office team. We show which conditions are underfunded, and by how much.","Then the WHO can decide which public and private institutions to contact.","Action 1: prioritise investment in underfunded women's health conditions, starting with premenstrual syndrome and post-partum hemorrhage. Both have large funding gaps and affect women only.","Bringing both to the median is about {{optB}}. That is {{optBPct}} of the total gap. The money would come from the funders the WHO mobilises, not from the WHO itself. KPIs: funding per DALY for both conditions, against baselines of {{pms.fpd}} and {{pph.fpd}}; and new multi-year funding commitments, compared with the {{optB}} gap. Target: commitments covering the {{optB}} gap by 2030. Both are reviewed annually.","Action 2: strengthen the women's health research pipeline. Thin pipelines are associated with low funding per DALY. Encourage new research candidates. KPIs: pipeline assets per million DALYs, with {{pipYear}} as the baseline. Target: increase it for each of the {{nBelow}} underfunded conditions by 2030, reviewed annually alongside funding per DALY. Second: the number of Member States that include these conditions in their national health research strategies, which shows where targeted support is needed.","Action 3: improve clinical evidence and address research gaps in ischemic heart disease and migraine. Together they are {{ihdMigPct}} of the gap. Only {{ihd.sd}} and {{mig.sd}} of their trials report results by sex.","Ask funders to require sex-disaggregated reporting where it fits. KPI: the share of newly registered heart disease and migraine trials that report results by sex. Today {{ihd.sd}} and {{mig.sd}} ({{sdYear}}). Target: increase both shares every year to 2030, reviewed every year with a consistent data source.","Each action has KPIs with a 2030 target, reviewed annually, so the WHO can see if it works. One caveat: our analysis is descriptive. The data is a snapshot of one period and does not cover earlier trends, so we show today's gaps rather than forecast them. The WHO must weigh the size of the gap against the size of the cost."]],
+['4:30–5:00 · Closing and the ask',["Remember the one image: compared with breast cancer, premenstrual syndrome causes a third of the harm but gets less than a thousandth of the research money.","The ask: put premenstrual syndrome and post-partum hemorrhage on the WHO research agenda this year. Agree the three actions, and decide which public and private institutions to approach first.","Thank you. Questions?","If asked: the {{nBelow}} conditions below the {{bench}} median and the three actions are on slide 5.","If asked about cost: it shows the scale of the gap, not a funding commitment."]],
+['Backup, only if asked in Q&A · Limits',["Limits: the trial counts cover active trials from mid-2023 to mid-2024, and the funding is cumulative 2019–2023. Menopause has no value. Costs count both sexes. The driver is a hypothesis. KPI targets are our proposals."]],
+['Backup, only if asked in Q&A · DALYs per condition',["This shows the burden behind every number: total years of healthy life lost per condition, {{y0}}–{{y1}}.","Ischemic heart disease is by far the largest, at {{ihd.dalys}} DALYs, but {{ihd.female}} of it is in women. Migraine is {{mig.dalys}}, {{mig.female}} in women.","Breast cancer is {{brc.dalys}}. Premenstrual syndrome is {{pms.dalys}}, about a third of breast cancer's burden.","Menopause has no IHME cause, so it has no DALYs."]],
+['Backup, only if asked in Q&A · Benchmark choice',["Why the median and not the mean? The median is less sensitive to extreme values, but the result does not depend on that choice.","The average of the eight conditions with data is {{bmMean8}}, almost the same as our {{bench}} median. The median of those eight is {{bmMed8}}, and the average without breast cancer is {{bmMean7}}.","Against every one of these, the same four conditions fall below: premenstrual syndrome, migraine, post-partum hemorrhage and ischemic heart disease."]],
+['Backup, only if asked in Q&A · Matching the sources',["We matched each WEF condition to an IHME cause. Seven match by name. WEF's post-partum hemorrhage is IHME's maternal hemorrhage. Menopause has no IHME cause, so it has no DALYs and no cost.","Funding is from World RePORT grant data via the WEF platform, so it is mainly public, NIH-linked research funding. Industry and private money is likely under-captured.","The measures cover different periods: funding and DALYs 2019 to 2023, trials mid-2023 to mid-2024, pipeline 2024, sex reporting 2022."]]
+];
+/* ---------- init text ---------- */
+$('#main').innerHTML=fill($('#main').innerHTML);$('#hmdlg').innerHTML=fill($('#hmdlg').innerHTML);
+const secs=$$('.slide');
+/* ---------- tooltip ---------- */
+let rd=null;
+const DEFAULT='Hover or focus a mark for exact values. Click it for details.';
+function showTip(html,box){rd=box.nextElementSibling;if(!rd)return;rd.innerHTML=html.replace(/<br>/g,' · ').replace('<b style="display:block">','<b>');rd.classList.add('on');}
+function hideTip(){if(rd){rd.textContent=DEFAULT;rd.classList.remove('on');}}
+const SRC='core_master_2019_2023.csv';
+const tips={
+ gap:c=>`<b>${c.name}</b>Funding per DALY: ${usd2(c.fpd)}<br>${c.below?`Gap multiple: ${x1(c.gap)} below the median`:`At or above the ${usd2(BENCH)} median (no gap)`}<small>Source: ${SRC}</small>`.replace('<b>','<b style="display:block">'),
+ size:c=>`<b style="display:block">${c.name}</b>Cost to median: ${bn1(c.cost)}<br>Basis: ${M1(c.dalys)} DALYs (${Y0}–${Y1}) × (${usd2(BENCH)} − ${usd2(c.fpd)})<small>Source: ${SRC}</small>`,
+ drv:c=>`<b style="display:block">${c.name}</b>Pipeline: ${c.apm.toFixed(2)} assets per million DALYs (${D.pipYear})<br>Funding per DALY: ${usd2(c.fpd)}<small>Source: ${SRC}</small>`,
+ sd:c=>`<b style="display:block">${c.name}</b>${pct0(c.sd)} of trials reported results separately for women and men (${D.sdYear})<small>Source: ${SRC} · context only</small>`
+};
+/* ---------- svg helpers ---------- */
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const FILL=c=>c.below?'#E8590C':'#AEBBD0';
+const DEFS='';
+function axisX(x,t,H,b,ticks,fmt,title,W,l,r){let s='';ticks.forEach(v=>{s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${t}" y2="${H-b}" stroke="#e5e8ec"/><text x="${x(v)}" y="${H-b+16}" font-size="12" fill="#59626e" text-anchor="middle">${fmt(v)}</text>`;});s+=`<line x1="${x(0)}" x2="${x(0)}" y1="${t}" y2="${H-b}" stroke="#1b1f24"/>`;s+=`<text x="${l+(W-l-r)/2}" y="${H-6}" font-size="13" fill="#1b1f24" text-anchor="middle">${esc(title)}</text>`;return s;}
+function bars(box,o){ // o: rows,max,ticks,fmt,title,chart,label(c)->string,nodata
+  const W=Math.max(280,box.clientWidth),m={l:6,r:10,t:34,b:44},rowH=o.rowH||40;
+  const rows=o.rows,H=m.t+rows.length*rowH+m.b+(o.extra||0);
+  const x=v=>m.l+v/o.max*(W-m.l-m.r);
+  let s=axisX(x,m.t-6,H-(o.extra||0),m.b,o.ticks,o.fmt,o.title,W,m.l,m.r);
+  rows.forEach((c,i)=>{const y=m.t+i*rowH;
+    if(c.nodata){s+=`<g><text x="${m.l}" y="${y+14}" font-size="13.5" fill="#59626e">${esc(c.name)}</text><text x="${m.l}" y="${y+31}" font-size="12.5" fill="#59626e" font-style="italic">Menopause counts toward the ${usd2(BENCH)} median but has no IHME cause, so it has no DALYs and no cost.</text></g>`;return;}
+    const v=o.val(c),w=Math.max(v>0?2:0,x(v)-x(0)),lab=o.label(c);
+    const tw=lab.length*7.1+8,inside=x(v)+tw>W-m.r;
+    const lx=inside?x(v)-6:x(v)+6;
+    s+=`<g class="mark" tabindex="0" role="button" data-c="${c.id}" aria-label="${esc(o.aria(c))}"><rect x="${m.l}" y="${y}" width="${W-m.l-m.r}" height="${rowH-4}" fill="transparent"/>`+
+       `<text x="${m.l}" y="${y+13}" font-size="13.5" font-weight="${o.bold(c)?600:400}" fill="#1b1f24">${esc(c.name)}</text>`+
+       `<rect class="hl" x="${x(0)}" y="${y+18}" width="${w}" height="16" rx="4" fill="${FILL(c)}" stroke="${c.below?'none':'#8D9BB5'}" stroke-width="1"/>`+
+       `<text x="${lx}" y="${y+31}" font-size="13" font-weight="600" class="${inside&&c.below?'in':''}" fill="${inside&&c.below?'#fff':'#1b1f24'}" text-anchor="${inside?'end':'start'}">${esc(lab)}</text></g>`;});
+  if(o.median!=null){const mx=x(o.median);s+=`<line x1="${mx}" x2="${mx}" y1="${m.t-10}" y2="${H-m.b-(o.extra||0)}" stroke="#1B1D24" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${mx+(mx>W*.6?-6:6)}" y="${m.t-14}" font-size="12.5" font-weight="600" fill="#1b1f24" text-anchor="${mx>W*.6?'end':'start'}">Median benchmark ${usd2(o.median)}</text>`;}
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.desc)}">${DEFS}${s}</svg>`;
+}
+/* ---------- chart 2: gap ---------- */
+const hidden=new Set();
+const gapRows=()=>[...byF.filter(c=>!hidden.has(c.id)),...(hidden.has('meno')?[]:[{id:'meno',name:'Menopause',nodata:true}])];
+function drawGap(){
+  bars($('#chart-gap'),{rows:gapRows(),max:460,ticks:[0,100,200,300,400],fmt:v=>'$'+v,title:'Research funding per DALY (USD), '+Y0+'–'+Y1,val:c=>c.fpd,
+    label:c=>usd2(c.fpd)+(c.below?' · '+x1(c.gap)+' below median':''),bold:c=>c.below,rowH:46,
+    aria:c=>`${c.name}: ${usd2(c.fpd)} per DALY${c.below?', '+x1(c.gap)+' below the median':', at or above the median'}. Press Enter for details.`,
+    desc:`Horizontal bar chart of funding per DALY in USD for ${C.length} conditions, from ${lo.name} at ${usd2(lo.fpd)} to ${hi.name} at ${usd2(hi.fpd)}, with a median line at ${usd2(BENCH)}.`,median:BENCH});
+}
+function buildFilters(){const f=$('#filters');const items=[...byF,{id:'meno',name:'Menopause'}];
+  f.innerHTML=`<button class="chip act" data-a="all">Show all</button><button class="chip act" data-a="below">Below median only</button>`+items.map(c=>`<button class="chip" data-id="${c.id}" aria-pressed="true">${c.name}</button>`).join('');
+  f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.a==='all')hidden.clear();else if(b.dataset.a==='below'){hidden.clear();C.filter(c=>!c.below).forEach(c=>hidden.add(c.id));hidden.add('meno');}
+    else{const id=b.dataset.id;hidden.has(id)?hidden.delete(id):hidden.add(id);}
+    f.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',!hidden.has(x.dataset.id)));drawGap();});}
+/* ---------- chart 3: size ---------- */
+function drawSize(){
+  bars($('#chart-size'),{rows:below,max:75,ticks:[0,20,40,60],fmt:v=>'$'+v+'bn',title:'Cost to median (USD bn), DALYs '+Y0+'–'+Y1,val:c=>c.cost,
+    label:c=>bn1(c.cost)+' · '+pct0(c.cost/TOTAL*100)+' of total',bold:()=>true,rowH:48,
+    aria:c=>`${c.name}: ${bn1(c.cost)} to reach the median, based on ${M1(c.dalys)} DALYs. Press Enter for details.`,
+    desc:`Bar chart of cost to reach the median in USD bn for four conditions. Total ${bn1(TOTAL)}.`});
+  const W9=['zero','one','two','three','four','five','six','seven','eight'],nr=C.filter(c=>!c.below).length;
+  $('#size-note').innerHTML=`Limit: a notional amount on ${Y0}–${Y1} DALYs, not a budget. ${W9[nr][0].toUpperCase()+W9[nr].slice(1)} other conditions are at or above the median ($0.0bn). Ischemic heart disease DALYs are both sexes (${D['ihd.female']} female).`;
+}
+/* ---------- chart 4: scatter ---------- */
+function drawDriver(){
+  const box=$('#chart-driver'),W=Math.max(300,box.clientWidth),H=W<560?360:400,m={l:58,r:20,t:20,b:50};
+  const XM=Math.ceil(Math.max(...C.map(c=>c.apm))/2)*2, YM=460;
+  const x=v=>m.l+v/XM*(W-m.l-m.r), y=v=>H-m.b-v/YM*(H-m.t-m.b);
+  let s='';
+  [0,100,200,300,400].forEach(v=>{s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#e5e8ec"/><text x="${m.l-8}" y="${y(v)+4}" font-size="12" fill="#59626e" text-anchor="end">$${v}</text>`;});
+  for(let v=0;v<=XM;v+=2)s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${m.t}" y2="${H-m.b}" stroke="#f0f2f4"/><text x="${x(v)}" y="${H-m.b+16}" font-size="12" fill="#59626e" text-anchor="middle">${v}</text>`;
+  s+=`<line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="#1b1f24"/><line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="#1b1f24"/>`;
+  s+=`<text x="${m.l+(W-m.l-m.r)/2}" y="${H-8}" font-size="13" text-anchor="middle">Pipeline assets per million DALYs (${D.pipYear} snapshot)</text>`;
+  s+=`<text transform="translate(14 ${m.t+(H-m.t-m.b)/2}) rotate(-90)" font-size="13" text-anchor="middle">Funding per DALY (USD)</text>`;
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(BENCH)}" y2="${y(BENCH)}" stroke="#1B1D24" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${y(BENCH)-6}" font-size="12.5" font-weight="600" text-anchor="end">Median benchmark ${usd2(BENCH)}</text>`;
+  // labels with simple collision avoidance
+  const placed=[...C.map(c=>({x:x(c.apm)-10,y:y(c.fpd)-10,w:20,h:20})),{x:m.l,y:y(BENCH)-3,w:W-m.l-m.r,h:6}],pts=[...C].sort((a,b)=>a.fpd-b.fpd);let marks='',labs='';
+  pts.forEach(c=>{const px=x(c.apm),py=y(c.fpd),left=px>W*.72,w=c.name.length*6.8+6;
+    let best=null;outer:for(const dx of [12,34,56]){for(const dy of (c.id==='cvx'?[-10,-16,-22,-28,0,16,32]:[0,-16,16,-32,32,-48,48,-64,64,-80])){const ly=py+4+dy;const lx=left?px-dx-w:px+dx;const box_={x:lx,y:ly-12,w,h:15};
+      if(ly<m.t+8||ly>H-m.b-2)continue;if(!placed.some(p=>box_.x<p.x+p.w&&p.x<box_.x+box_.w&&box_.y<p.y+p.h&&p.y<box_.y+box_.h)){best={...box_,dy,ly};break outer;}}}
+    if(!best){best={x:px+12,y:py-8,w,h:15,dy:0,ly:py+4};}
+    placed.push({x:best.x,y:best.y,w:best.w,h:best.h});
+    if(Math.abs(best.dy)>6||best.x-(left?px-w:px)>16)labs+=`<line x1="${px}" y1="${py}" x2="${left?best.x+w:best.x}" y2="${best.ly-4}" stroke="#8a94a0"/>`;
+    labs+=`<text x="${left?best.x+w:best.x}" y="${best.ly}" font-size="12.5" font-weight="${c.below?600:400}" text-anchor="${left?'end':'start'}" fill="#1b1f24">${esc(c.name)}</text>`;
+    marks+=`<g class="mark" tabindex="0" role="button" data-c="${c.id}" aria-label="${esc(`${c.name}: ${c.apm.toFixed(2)} pipeline assets per million DALYs, ${usd2(c.fpd)} funding per DALY. Press Enter for details.`)}"><circle class="hl" cx="${px}" cy="${py}" r="8" fill="${FILL(c)}" stroke="${c.below?'#7A2A05':'#5B6B8C'}" stroke-width="1.5"/></g>`;});
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Scatter of pipeline assets per million DALYs against funding per DALY for ${C.length} conditions. Hypothesis: low pipeline is associated with low funding.">${DEFS}${s}${labs}${marks}</svg>`;
+}
+function drawSd(){
+  const rows=C.filter(c=>c.sd!=null).sort((a,b)=>b.sd-a.sd);
+  bars($('#chart-sd'),{rows,max:100,ticks:[0,25,50,75,100],fmt:v=>v+'%',title:'Share of trials that split results by women and men, % ('+D.sdYear+')',val:c=>c.sd,label:c=>pct0(c.sd),bold:()=>false,rowH:40,
+    aria:c=>`${c.name}: ${pct0(c.sd)} of trials reported results separately for women and men. Press Enter for details.`,desc:'Bar chart of the share of trials that reported results separately for women and men, for two conditions. Context only.'});
+}
+function drawAll(){drawGap();drawSize();drawDriver();drawSd();}
+/* ---------- delegation: hover, focus, click ---------- */
+[['#chart-gap','gap'],['#chart-size','size'],['#chart-driver','drv'],['#chart-sd','sd']].forEach(([sel,k])=>{
+  const b=$(sel);
+  b.addEventListener('mousemove',e=>{const g=e.target.closest('[data-c]');if(!g){hideTip();return;}showTip(tips[k](byId[g.dataset.c]),b);});
+  b.addEventListener('mouseleave',hideTip);
+  b.addEventListener('focusin',e=>{const g=e.target.closest('[data-c]');if(!g)return;const r=g.getBoundingClientRect();showTip(tips[k](byId[g.dataset.c]),b);});
+  b.addEventListener('focusout',hideTip);
+  b.addEventListener('click',e=>{const g=e.target.closest('[data-c]');if(g){hideTip();openPanel(g.dataset.c,g);}});
+  b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('[data-c]');if(g){e.preventDefault();e.stopPropagation();hideTip();openPanel(g.dataset.c,g);}}});
+});
+/* ---------- panel ---------- */
+let opener=null;
+function explain(c){
+  const s1=`${c.name} causes ${M1(c.dalys)} years of healthy life lost (${Y0}–${Y1}) and gets ${usd2(c.fpd)} of research funding for each one.`;
+  const s2=c.below?`That is ${x1(c.gap)} less than the ${usd2(BENCH)} median, so lifting it to the median would cost about ${bn1(c.cost)}.`:`That is at or above the ${usd2(BENCH)} median, so it needs no extra money to reach the median.`;
+  return s1+' '+s2;}
+function openPanel(id,from){const c=byId[id];opener=from||document.activeElement;
+  $('#pbody').innerHTML=`<p class="eyebrow">Condition detail</p><h3 id="pt">${c.name}</h3><span class="tag ${c.below?'b':'a'}">${c.below?'Below median':'At or above median'}</span>
+  <dl><dt>Gap multiple</dt><dd>${c.below?x1(c.gap):'No gap'}</dd><dt>DALYs ${Y0}–${Y1}</dt><dd>${intf(c.dalys)}</dd><dt>Funding per DALY</dt><dd>${usd2(c.fpd)}</dd><dt>Cost to median</dt><dd>${bn1(c.cost)}</dd><dt>Pipeline assets (${D.pipYear})</dt><dd>${intf(c.assets)}</dd><dt>Trials</dt><dd>${intf(c.trials)}</dd></dl>
+  <p>${explain(c)}</p><p class="src">Source: ${SRC}${c.match!==c.name?'. WEF "'+c.name+'" is matched to IHME "'+c.match+'".':'.'}</p>`;
+  $('#panel').classList.add('open');$('#pclose').focus();}
+function closePanel(){if(!$('#panel').classList.contains('open'))return;$('#panel').classList.remove('open');if(opener&&opener.focus&&document.contains(opener))opener.focus();opener=null;}
+$('#pclose').onclick=$('#pclose2').onclick=closePanel;
+$('#pback').onclick=()=>{closePanel();go(1);};
+/* ---------- navigation ---------- */
+let cur=0;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(i){cur=Math.max(0,Math.min(secs.length-1,i));secs[cur].scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});update();}
+function sync(){const mid=innerHeight*.4;let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=mid)k=i;});cur=k;
+  const max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max*100:0;$('#bar').style.width=p+'%';$('#bar').setAttribute('aria-valuenow',Math.round(p));update();}
+function update(){$('#pos').textContent=(cur+1)+' / '+secs.length;$$('#dots button').forEach((b,i)=>b.setAttribute('aria-current',i===cur));renderNotes();}
+function renderNotes(){const n=NOTES[Math.min(cur,NOTES.length-1)];
+  // sections: 0 hero,1 gap,2 driver,3 size,4 rec,5 closing,6 method
+  $('#notes').innerHTML=`<h4>Presenter notes · ${secs[cur].dataset.title} · ${n[0]}</h4><ul>${n[1].map(t=>'<li>'+fill(t)+'</li>').join('')}</ul>`;}
+$('#dots').innerHTML=secs.map((s,i)=>`<button aria-label="Go to section ${i+1}: ${s.dataset.title}" title="${s.dataset.title}"></button>`).join('');
+$('#dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go($$('#dots button').indexOf(b));});
+$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+$('#notesBtn').onclick=toggleNotes;
+function toggleNotes(){const on=$('#notes').hidden;$('#notes').hidden=!on;$('#notesBtn').setAttribute('aria-pressed',on);document.body.classList.toggle('notes-on',on);}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){hideTip();closePanel();return;}
+  if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select'))return;
+  if(['ArrowDown','ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(cur+1);}
+  else if(['ArrowUp','ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(cur-1);}
+  else if(e.key==='n'||e.key==='N'){toggleNotes();}
+});
+(function(){const tabs=$$('#s6 .tab');
+  function pick(t,focus){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+  tabs.forEach((t,i)=>{t.addEventListener('click',()=>pick(t));
+    t.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(e.key==='ArrowLeft')n=tabs[(i+tabs.length-1)%tabs.length];else if(e.key==='Home')n=tabs[0];else if(e.key==='End')n=tabs[tabs.length-1];
+      if(n){e.preventDefault();e.stopPropagation();pick(n,true);}});});
+})();
+addEventListener('scroll',()=>requestAnimationFrame(sync),{passive:true});
+let rt;$$('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)drawAll();}));
+addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(drawAll,80);});
+/* ---------- verification ---------- */
+function verify(){
+  const rows=[];const add=(check,shown,expected,ok,src)=>rows.push({check,shown:String(shown),expected:String(expected),result:ok===null?'NOT VERIFIABLE':ok?'OK':'MISMATCH',source:src});
+  add('Row count core',T.core.rows.length,8,T.core.rows.length===8,'core_master_2019_2023.csv');
+  add('Row count share',T.share.rows.length,5,T.share.rows.length===5,'share_of_total_burden_by_year.csv');
+  add('Row count cause-sex-year',T.cause.rows.length,100,T.cause.rows.length===100,'ihme_cause_sex_year.csv');
+  add('Row count all-causes',T.allc.rows.length,15,T.allc.rows.length===15,'ihme_all_causes_sex_year.csv');
+  const sorted=C.map(c=>c.fpd).sort((a,b)=>a-b),med8=(sorted[3]+sorted[4])/2;
+  add('Benchmark = cervical funding per DALY, rounded',D.bench,'$129.50',D.bench==='$129.50',SRC);
+  add('Median of the 8 available values (the 9th, menopause, is not in the data)',usd2(med8),'info only',true,SRC);
+  const rank5=[...sorted].indexOf(BENCH)+1;
+  add('Benchmark is the 5th of 8 values, so it is the 5th of 9 (median) only if menopause is above it',rank5,5,rank5===5,SRC);
+  C.forEach(c=>{const g=BENCH/c.fpd,k=Math.max(0,BENCH-c.fpd)*c.dalys/1e9;
+    add(c.name+' gap multiple (recomputed vs CSV)',x1(g),x1(c.gap),Math.abs(g-c.gap)<=0.051,SRC);
+    add(c.name+' cost to median (recomputed vs CSV)',k.toFixed(2),c.cost.toFixed(2),Math.abs(k-c.cost)<=0.0051,SRC);});
+  const sum4=C.filter(c=>c.below).reduce((s,c)=>s+c.cost,0);
+  add('Total = sum of the four below-median costs',bn1(sum4),D.totalBn,bn1(sum4)===D.totalBn&&C.filter(c=>c.below).length===4,SRC);
+  C.forEach(c=>{const s=T.cause.rows.filter(r=>r.cause===c.match&&r.sex==='Both').reduce((a,r)=>a+num(r.dalys),0);
+    add(c.name+' DALYs: core vs IHME cause-sex-year (Both, summed)',Math.round(s),c.dalys,Math.abs(s-c.dalys)<2,'ihme_cause_sex_year.csv');});
+  SH.forEach(r=>{const e=C.reduce((a,c)=>a+T.cause.rows.filter(q=>q.cause===c.match&&q.sex==='Both'&&+q.year===r.y).reduce((s,q)=>s+num(q.dalys),0),0);
+    const a=T.allc.rows.find(q=>q.sex==='Both'&&+q.year===r.y);const share=e/num(a.dalys)*100;
+    add(r.y+' share of all-cause DALYs (recomputed vs CSV)',share.toFixed(2),r.p.toFixed(2),Math.abs(share-r.p)<0.006,'share_of_total_burden_by_year.csv');});
+  ['ihd','mig'].forEach(id=>{const c=byId[id];const f=T.cause.rows.filter(r=>r.cause===c.match&&r.sex==='Female').reduce((a,r)=>a+num(r.dalys),0)/c.dalys*100;
+    add(c.name+' female share (IHME vs CSV)',f.toFixed(1),c.female.toFixed(1),Math.abs(f-c.female)<0.06,'ihme_cause_sex_year.csv');});
+  {const lm2=Math.min(...C.map(c=>c.fpd))/BENCH*100;add('Lowest funding as % of median (shown vs recomputed)',D.loOfMed,(lm2<10?lm2.toFixed(1):Math.round(lm2))+'%',D.loOfMed==='0.7%',SRC);add('Conditions below the median: four of nine (menopause is the ninth)',D.nBelow+' of '+D.nWef,'four of nine',D.nBelow==='four'&&D.nWef==='nine',SRC);}
+  {const im=(byId.ihd.cost+byId.mig.cost)/TOTAL*100;add('Ischemic heart disease + migraine share of total gap (shown vs recomputed)',D.ihdMigPct,im.toFixed(1)+'%',D.ihdMigPct===im.toFixed(1)+'%',SRC);const ob=(byId.pms.cost+byId.pph.cost)/TOTAL*100;add('PMS + post-partum hemorrhage share of total gap (shown vs recomputed; brief says under 8%)',D.optBPct,ob.toFixed(1)+'%',D.optBPct===ob.toFixed(1)+'%'&&ob<8,SRC);}
+  {const FACT={'Breast cancer':1697,'Ischemic heart disease':666,'Cervical cancer':292,'Endometriosis':148,'Migraine':147,'Maternal hypertensive disorders':105,'Premenstrual syndrome':62,'Post-partum hemorrhage':44};
+   C.forEach(c=>add(c.name+' active trials (CSV vs verified WEF figure)',c.trials,FACT[c.name],c.trials===FACT[c.name],SRC));
+   add('Sex-disaggregated trials, ischemic heart disease (CSV vs verified)',D['ihd.sd'],'17%',D['ihd.sd']==='17%',SRC);add('Sex-disaggregated trials, migraine (CSV vs verified)',D['mig.sd'],'7%',D['mig.sd']==='7%',SRC);
+   add('Other six conditions have no sex-disaggregated value (n/a)',C.filter(c=>c.sd==null).length,6,C.filter(c=>c.sd==null).length===6,SRC);
+   add('Median of the NINE WEF funding values = $129.50 (cervical cancer)','cannot recompute: menopause funding per DALY is not in our data','$129.50',null,SRC+' (8 of 9 values)');}
+  add('Funding per DALY range, shown',D.fmin+' to '+D.fmax,'$0.88 to $393.40',D.fmin==='$0.88'&&D.fmax==='$393.40',SRC);
+  add('Share of total burden, shown',D.share0+' to '+D.share1,'10.0% to 10.3%',D.share0==='10.0%'&&D.share1==='10.3%','share_of_total_burden_by_year.csv');
+  // on-screen placeholders: every one came from D, which is computed from the CSVs
+  const unfilled=(document.body.innerText.match(/\{\{[^}]*\}\}/g)||[]).length;
+  add('Unfilled {{placeholders}} on screen',unfilled,0,unfilled===0,'page');
+  add('Distinct computed values used on screen',Object.keys(used).length,'info only',true,'computed from CSVs');
+  window.__verify={rows,bad:rows.filter(r=>r.result==='MISMATCH'),unverified:rows.filter(r=>r.result==='NOT VERIFIABLE'),used:{...used}};
+  console.log('%cTeam C8 verification table','font-weight:bold');console.table(rows);
+  console.log(window.__verify.bad.length?'MISMATCHES: '+window.__verify.bad.length:'No mismatches.');if(window.__verify.unverified.length)console.log('NOT VERIFIABLE with the data we have: '+window.__verify.unverified.length);
+}
+(function(){const a=$('#aura');let tx=0,ty=0,x=0,y=0,run=false;
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX;ty=e.clientY;if(!a.classList.contains('on')){x=tx;y=ty;a.classList.add('on');}if(!run){run=true;requestAnimationFrame(tick);}
+    const t=e.target.closest&&e.target.closest('.stat,.card');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',(e.clientX-r.left)+'px');t.style.setProperty('--my',(e.clientY-r.top)+'px');}},{passive:true});
+  document.addEventListener('pointerleave',()=>a.classList.remove('on'));
+  function tick(){x+=(tx-x)*.14;y+=(ty-y)*.14;a.style.transform='translate3d('+x+'px,'+y+'px,0)';if(Math.abs(tx-x)+Math.abs(ty-y)>.5)requestAnimationFrame(tick);else run=false;}
+})();
+/* harm vs money popup: PMS vs breast cancer, totals = funding per DALY x DALYs */
+(function(){
+  const dlg=$('#hmdlg'),a=byId.brc,b=byId.pms,ma=a.fpd*a.dalys,mb=b.fpd*b.dalys,mbT=BENCH*b.dalys;let on=false;
+  const yrs=v=>Math.round(v/1e6)+'M yrs',money=v=>v>=1e9?'$'+(v/1e9).toFixed(1)+'bn':'$'+Math.round(v/1e6)+'M';
+  $('#hm-v0').textContent=yrs(a.dalys);$('#hm-v1').textContent=yrs(b.dalys);$('#hm-v2').textContent=money(ma);
+  const W=[['#hm-b0',100],['#hm-b1',b.dalys/a.dalys*100],['#hm-b2',100]];
+  function paint(){const v=on?mbT:mb;$('#hm-b3').style.width=(v/ma*100)+'%';$('#hm-v3').textContent=money(v);
+    $('#hm-flag').style.opacity=on?0:1;$('#hm-go').setAttribute('aria-pressed',on);$('#hm-go').textContent=on?'Show today':'Fund PMS at the typical rate';
+    $('#hm-after').textContent=on?('About '+bn1(b.cost)+' more: '+Math.round(BENCH/b.fpd)+'× today’s money'):'';}
+  function open(){on=false;W.forEach(([s])=>$(s).style.width='0');$('#hm-b3').style.width='0';dlg.showModal();
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{W.forEach(([s,w])=>$(s).style.width=w+'%');paint();}));}
+  $('#hm-open').onclick=open;$('#hmdlg-x').onclick=()=>dlg.close();
+  $('#hm-go').onclick=()=>{on=!on;paint();};
+  dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();}});
+  dlg.addEventListener('cancel',e=>e.stopPropagation());
+  window.__hm=()=>({harmShare:(b.dalys/a.dalys*100).toFixed(1)+'%',moneyShare:(mb/ma*100).toFixed(3)+'%',oneIn:Math.round(ma/mb),brcMoney:money(ma),pmsMoney:money(mb),pmsAtMedian:money(mbT)});
+})();
+/* backup: DALYs per condition by sex, from ihme_cause_sex_year.csv */
+(function(){
+  const sum=(c,sex)=>T.cause.rows.filter(r=>r.cause===c.match&&r.sex===sex).reduce((a,r)=>a+num(r.dalys),0);
+  const rows=C.map(c=>({c,f:sum(c,'Female'),m:sum(c,'Male'),b:sum(c,'Both')})).sort((p,q)=>q.b-p.b);
+  function draw(){const box=$('#chart-daly');if(!box)return;const W=Math.max(300,box.clientWidth),m={l:6,r:10,t:8,b:44},rowH=44,H=m.t+rows.length*rowH+m.b;
+    const max=1000e6,x=v=>m.l+v/max*(W-m.l-m.r);let s='';
+    [0,250,500,750,1000].forEach(v=>{s+=`<line x1="${x(v*1e6)}" x2="${x(v*1e6)}" y1="${m.t}" y2="${H-m.b}" stroke="#e5e8ec"/><text x="${x(v*1e6)}" y="${H-m.b+16}" font-size="12" fill="#59626e" text-anchor="middle">${v}M</text>`;});
+    s+=`<text x="${m.l+(W-m.l-m.r)/2}" y="${H-6}" font-size="13" fill="#1b1f24" text-anchor="middle">DALYs, ${Y0}–${Y1} (millions)</text>`;
+    rows.forEach((r,i)=>{const y=m.t+i*rowH,wf=Math.max(1,x(r.f)-x(0)),wm=x(r.f+r.m)-x(r.f),lab=M1(r.b)+(r.m>0?' · '+pct0(r.f/r.b*100)+' women':' · women only');
+      const end=x(r.b)+6,inside=end+lab.length*7>W-m.r;
+      s+=`<g role="img" aria-label="${esc(r.c.name+': '+M1(r.b)+' DALYs, '+pct1(r.f/r.b*100)+' in women')}"><text x="${m.l}" y="${y+13}" font-size="13.5" fill="#1b1f24">${esc(r.c.name)}</text>`+
+        `<rect x="${x(0)}" y="${y+18}" width="${wf}" height="16" rx="3" fill="#1F2A44"/>`+(wm>0?`<rect x="${x(r.f)}" y="${y+18}" width="${wm}" height="16" rx="3" fill="#C9D1DE" stroke="#8D9BB5"/>`:'')+
+        (wf>120?`<text x="${x(0)+6}" y="${y+30.5}" font-size="12" font-weight="700" fill="#fff">Women ${M1(r.f)}</text>`:'')+
+        (wm>110?`<text x="${x(r.f)+6}" y="${y+30.5}" font-size="12" font-weight="700" fill="#1F2A44">Men ${M1(r.m)}</text>`:'')+
+        `<text x="${inside?x(r.b)-6:end}" y="${y+31}" font-size="13" font-weight="600" fill="${inside?'#1b1f24':'#1b1f24'}" text-anchor="${inside?'end':'start'}">${esc(lab)}</text></g>`;});
+    box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Bar chart of DALYs per condition by sex, ${Y0}–${Y1}">${s}</svg>`;}
+  draw();addEventListener('resize',()=>setTimeout(draw,90));
+  window.__daly=()=>rows.map(r=>({name:r.c.name,both:Math.round(r.b),core:r.c.dalys,fPlusM:Math.round(r.f+r.m),femalePct:(r.f/r.b*100).toFixed(1),coreFemale:r.c.female}));
+})();
+/* backup: benchmark choice grid and source matching table */
+(function(){
+  const cols=[...C].sort((a,b)=>a.fpd-b.fpd),short={ihd:'Heart disease',mig:'Migraine',pms:'PMS',endo:'Endo­metriosis',pph:'PPH',htn:'Maternal hyper­tension',brc:'Breast cancer',cvx:'Cervical cancer'};
+  const tmpl='minmax(190px,1.6fr) repeat('+cols.length+',1fr)';
+  let h='<div class="bm-row" style="grid-template-columns:'+tmpl+'" role="row"><span></span>'+cols.map(c=>'<span class="bm-h" role="columnheader">'+short[c.id]+'<br><span style="font-weight:500;color:#80858f">'+usd2(c.fpd)+'</span></span>').join('')+'</div>';
+  window.__BM.forEach(([n,sub,v,ours])=>{h+='<div class="bm-row'+(ours?' ours':'')+'" style="grid-template-columns:'+tmpl+'" role="row"><span class="bm-l" role="rowheader">'+n+' '+usd2(v)+'<small>'+sub+'</small></span>'+
+    cols.map(c=>{const b=c.fpd<v,at=Math.abs(c.fpd-v)<0.005;return '<span class="bm-c '+(b?'b':'a')+'" role="cell">'+(b?'Below':at?'At':'Above')+'</span>';}).join('')+'</div>';});
+  $('#bm-grid').innerHTML=h;
+  window.__bmCheck=()=>window.__BM.map(([n,s,v])=>[n,usd2(v),cols.filter(c=>c.fpd<v).map(c=>c.id).sort().join(',')]);
+  const rows=[...C.map(c=>[c.name,c.match,c.match===c.name?'Same name':'Matched: different name',c.match!==c.name]),['Menopause','None','No IHME cause: no DALYs, no cost',true]];
+  $('#m10-cond tbody').innerHTML=rows.map(([a,b,m,f])=>'<tr'+(f?' class="flag"':'')+'><td>'+a+'</td><td>'+b+'</td><td>'+m+'</td></tr>').join('');
+})();
+(function(){const cs=[...document.querySelectorAll('.rc')];const show=n=>{cs.forEach(c=>c.setAttribute('aria-selected',c.dataset.i===n?'true':'false'));document.querySelectorAll('.rp').forEach(p=>p.hidden=p.id!=='rp'+n);$('#rp0').hidden=!!n;};
+cs.forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();show(c.getAttribute('aria-selected')==='true'?'':c.dataset.i);}));})();
+if($('#dots8'))$('#dots8').innerHTML=[...C].sort((a,b)=>b.below-a.below).map(c=>'<i class="'+(c.below?'b':'a')+'"></i>').join('')+'<i class="a"></i>';
+(function(){const dlg=document.getElementById('termdlg');
+  document.querySelectorAll('.term').forEach(b=>b.addEventListener('click',()=>{const d=b.nextElementSibling;
+    document.getElementById('termdlg-t').textContent=d.dataset.title;document.getElementById('termdlg-b').innerHTML=d.innerHTML;dlg.showModal();}));
+  document.getElementById('termdlg-x').onclick=()=>dlg.close();
+  dlg.addEventListener('click',e=>{if(e.target===dlg){const r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dlg.close();}});
+  dlg.addEventListener('cancel',e=>e.stopPropagation());})();
+buildFilters();drawAll();sync();verify();
+window.__D=D;
+})();
+</script>
+</body>
+</html>
+
